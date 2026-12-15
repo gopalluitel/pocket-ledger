@@ -22,3 +22,6 @@ build/
 **/ios/.symlinks/
 **/ios/Flutter/Generated.xcconfig
 **/ios/Flutter/flutter_export_environment.sh
+
+# Local report draft (not for the repo)
+docs/UI_UX_Design_Rationale_DRAFT.md
