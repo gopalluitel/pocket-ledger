@@ -31,7 +31,8 @@ class _Destination {
 class _HomeShellState extends State<HomeShell> {
   static const _destinations = [
     _Destination('Overview', Icons.dashboard_outlined, Icons.dashboard),
-    _Destination('Transactions', Icons.receipt_long_outlined, Icons.receipt_long),
+    _Destination(
+        'Transactions', Icons.receipt_long_outlined, Icons.receipt_long),
     _Destination('Budgets', Icons.savings_outlined, Icons.savings),
     _Destination('Settings', Icons.settings_outlined, Icons.settings),
   ];
@@ -40,8 +41,7 @@ class _HomeShellState extends State<HomeShell> {
 
   void _select(int index) => setState(() => _index = index);
 
-  void _addExpense() =>
-      Navigator.of(context).pushNamed(AppRoutes.expenseForm);
+  void _addExpense() => Navigator.of(context).pushNamed(AppRoutes.expenseForm);
 
   @override
   Widget build(BuildContext context) {
@@ -96,38 +96,40 @@ class _HomeShellState extends State<HomeShell> {
           body: SafeArea(
             child: Row(
               children: [
-                NavigationRail(
-                  extended: extended,
-                  selectedIndex: _index,
-                  onDestinationSelected: _select,
-                  labelType: extended
-                      ? NavigationRailLabelType.none
-                      : NavigationRailLabelType.all,
-                  leading: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: Insets.sm),
-                    child: extended
-                        ? FloatingActionButton.extended(
-                            elevation: 0,
-                            onPressed: _addExpense,
-                            tooltip: 'Add a new expense',
-                            icon: const Icon(Icons.add),
-                            label: const Text('Add expense'),
-                          )
-                        : FloatingActionButton(
-                            elevation: 0,
-                            onPressed: _addExpense,
-                            tooltip: 'Add a new expense',
-                            child: const Icon(Icons.add),
-                          ),
+                _ScrollableRail(
+                  rail: NavigationRail(
+                    extended: extended,
+                    selectedIndex: _index,
+                    onDestinationSelected: _select,
+                    labelType: extended
+                        ? NavigationRailLabelType.none
+                        : NavigationRailLabelType.all,
+                    leading: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Insets.sm),
+                      child: extended
+                          ? FloatingActionButton.extended(
+                              elevation: 0,
+                              onPressed: _addExpense,
+                              tooltip: 'Add a new expense',
+                              icon: const Icon(Icons.add),
+                              label: const Text('Add expense'),
+                            )
+                          : FloatingActionButton(
+                              elevation: 0,
+                              onPressed: _addExpense,
+                              tooltip: 'Add a new expense',
+                              child: const Icon(Icons.add),
+                            ),
+                    ),
+                    destinations: [
+                      for (final d in _destinations)
+                        NavigationRailDestination(
+                          icon: Icon(d.icon),
+                          selectedIcon: Icon(d.selectedIcon),
+                          label: Text(d.label),
+                        ),
+                    ],
                   ),
-                  destinations: [
-                    for (final d in _destinations)
-                      NavigationRailDestination(
-                        icon: Icon(d.icon),
-                        selectedIcon: Icon(d.selectedIcon),
-                        label: Text(d.label),
-                      ),
-                  ],
                 ),
                 const VerticalDivider(width: 1, thickness: 1),
                 Expanded(child: pages),
@@ -136,6 +138,27 @@ class _HomeShellState extends State<HomeShell> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Lets the navigation rail scroll when the screen is too short to fit it,
+/// e.g. a phone in landscape (about 400 dp tall). On taller screens it fills
+/// the height exactly as a normal rail would.
+class _ScrollableRail extends StatelessWidget {
+  const _ScrollableRail({required this.rail});
+
+  final NavigationRail rail;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(child: rail),
+        ),
+      ),
     );
   }
 }

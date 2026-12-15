@@ -285,7 +285,6 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
                       decoration: const InputDecoration(
                         labelText: 'Amount (AUD)',
                         hintText: '0.00',
-                        prefixText: '\$ ',
                         prefixIcon: Icon(Icons.attach_money),
                       ),
                       validator: Validators.amount,
@@ -350,6 +349,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
                         helperText:
                             "Don't include card numbers or personal details.",
                         helperMaxLines: 2,
+                        errorMaxLines: 3,
                         prefixIcon: Icon(Icons.notes),
                       ),
                       validator: Validators.note,

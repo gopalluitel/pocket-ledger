@@ -67,6 +67,8 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(borderRadius: radius),
         floatingLabelBehavior: FloatingLabelBehavior.auto,
+        // Let error messages wrap instead of being cut off with "...".
+        errorMaxLines: 2,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

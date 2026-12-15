@@ -120,7 +120,11 @@ class DashboardScreen extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final wide = constraints.maxWidth >= Breakpoints.expanded;
+        // Window size class (MediaQuery) decides the column count, so a
+        // landscape phone gets two columns even after the rail takes space.
+        final wide =
+            MediaQuery.sizeOf(context).width >= Breakpoints.expanded &&
+                constraints.maxWidth >= 700;
         final pad =
             constraints.maxWidth >= Breakpoints.medium ? Insets.lg : Insets.md;
 
